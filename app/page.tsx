@@ -3,8 +3,14 @@ import { site } from "@/lib/site";
 import { serializeJsonForHtml } from "@/lib/json-ld";
 
 const stack = [
-  ["vinext", "Next.js App Router API on Vite, deployed to Cloudflare Workers"],
-  ["shadcn/ui + Tailwind", "Accessible components styled with Tailwind CSS v4"],
+  [
+    "vinext",
+    "vinext runs the Next.js App Router API on Vite. Cloudflare Workers serves the built app.",
+  ],
+  [
+    "shadcn/ui and Tailwind CSS",
+    "The interface uses shadcn/ui components and Tailwind CSS 4 for layout and styling.",
+  ],
 ] as const;
 
 const jsonLd = {
@@ -28,7 +34,7 @@ export default function Home() {
       />
       <header className="flex flex-col gap-4">
         <p className="text-sm font-semibold tracking-wide text-orange-600 uppercase">
-          Open-source starter template
+          Open-source vinext app
         </p>
         <h1>
           <img
@@ -56,7 +62,7 @@ export default function Home() {
 
       <section aria-labelledby="stack-heading" className="flex flex-col gap-4">
         <h2 id="stack-heading" className="text-2xl font-semibold">
-          What is included
+          What this app uses
         </h2>
         <dl className="grid gap-4 sm:grid-cols-2">
           {stack.map(([name, detail]) => (
