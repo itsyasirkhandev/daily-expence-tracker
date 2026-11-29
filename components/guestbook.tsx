@@ -31,13 +31,13 @@ export function Guestbook() {
     const message = { id: nextId.current++, text: body };
     setMessages((current) => [message, ...current]);
     setText("");
-    setStatus(`Message ${message.id} added to this tab.`);
+    setStatus(`You added message ${message.id} to this tab.`);
     input.current?.focus();
   }
 
   function removeMessage(id: number) {
     setMessages((current) => current.filter((message) => message.id !== id));
-    setStatus(`Message ${id} deleted.`);
+    setStatus(`You deleted message ${id}.`);
     input.current?.focus();
   }
 
@@ -45,8 +45,8 @@ export function Guestbook() {
     <Card>
       <CardHeader>
         <CardDescription id="guestbook-note" className="max-w-prose">
-          Messages stay in this tab and disappear when you reload. Use sample text, not personal or
-          financial information.
+          The browser keeps messages in memory for this tab and clears them when you reload. Use
+          sample text. Do not enter personal or financial information.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
@@ -55,7 +55,7 @@ export function Guestbook() {
             Message
           </label>
           <div className="flex flex-col gap-2 sm:flex-row">
-            {/* No name: the browser cannot submit the text even before hydration. */}
+            {/* Omit name so the browser cannot submit text before hydration. */}
             <Input
               ref={input}
               id="guestbook-text"
@@ -77,7 +77,7 @@ export function Guestbook() {
           <div role="alert">
             {invalid ? (
               <p id="guestbook-error" className="mt-2 font-medium">
-                Enter a message that isn’t blank.
+                Enter a message that is not blank.
               </p>
             ) : null}
           </div>

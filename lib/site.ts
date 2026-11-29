@@ -2,7 +2,7 @@ export const site = {
   name: "Rozana Expence",
   title: "Rozana Expence",
   description:
-    "Open-source vinext starter on Cloudflare Workers with a sample guestbook that runs in your browser.",
+    "Rozana Expence is an open-source vinext app on Cloudflare Workers. It has a guestbook demo that runs in the browser.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:5173",
   repository: "https://github.com/itsyasirkhandev/daily-expence-tracker",
   keywords: [
