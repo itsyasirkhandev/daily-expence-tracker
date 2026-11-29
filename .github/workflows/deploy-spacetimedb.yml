@@ -1,0 +1,72 @@
+name: Deploy SpacetimeDB (Production)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "spacetimedb/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-spacetimedb-prod
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Validate deployment configuration
+        env:
+          SPACETIMEDB_TOKEN: ${{ secrets.SPACETIMEDB_TOKEN }}
+          DB_NAME: ${{ vars.SPACETIMEDB_PROD_DB }}
+        run: |
+          if [ -z "$SPACETIMEDB_TOKEN" ]; then
+            echo "Missing SPACETIMEDB_TOKEN repository secret." >&2
+            exit 1
+          fi
+          if [ -z "$DB_NAME" ]; then
+            echo "Missing SPACETIMEDB_PROD_DB repository variable." >&2
+            exit 1
+          fi
+          if [ ! -d "spacetimedb" ]; then
+            echo "No spacetimedb/ directory found in the repository." >&2
+            exit 1
+          fi
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install SpacetimeDB CLI
+        run: |
+          curl -sSf https://install.spacetimedb.com | sh -s -- --yes
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Authenticate with Maincloud
+        env:
+          SPACETIMEDB_TOKEN: ${{ secrets.SPACETIMEDB_TOKEN }}
+        run: spacetime login --token "$SPACETIMEDB_TOKEN"
+
+      - name: Publish module to production
+        env:
+          DB_NAME: ${{ vars.SPACETIMEDB_PROD_DB }}
+        run: |
+          spacetime publish \
+            --server maincloud \
+            --module-path spacetimedb \
+            --delete-data=never \
+            --yes=remote,migrate \
+            "$DB_NAME"
